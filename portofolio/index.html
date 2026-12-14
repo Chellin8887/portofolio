@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio RPL | Darrel Alvaro — Software Developer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS untuk Animasi Scroll Fade-In / Fade-Out & Efek Interaktif -->
+  <style>
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Scroll Fade-In & Fade-Out Dua Arah (dengan fallback aman via .js-ready) */
+    .js-ready .scroll-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      filter: blur(3px);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .js-ready .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Kursor berkedip pada efek mengetik */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #10b981;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Latar belakang grid halus ala developer */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+    }
+
+    /* Efek Hover Glow & Tilt pada Kartu Proyek */
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .project-card:hover {
+      box-shadow: 0 22px 40px -15px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.75);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-grid-pattern antialiased selection:bg-emerald-500/30 selection:text-emerald-400">
+
+  <!-- Efek Ambient Glow Mengikuti Cursor (Desktop) -->
+  <div id="cursor-glow" class="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300 hidden md:block" style="background: radial-gradient(600px circle at 50% 50%, rgba(16, 185, 129, 0.07), transparent 80%);"></div>
+
+  <!-- =========================================================
+       NAVBAR STICKY & RESPONSIF
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Logo Brand -->
+        <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            &lt;/&gt;
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">
+              Darrel<span class="text-emerald-500">.dev</span>
+            </span>
+            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Jurusan RPL</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Beranda</a>
+          <a href="#tentang" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Tentang &amp; Skill</a>
+          <a href="#pendidikan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Pendidikan</a>
+          <a href="#proyek" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Proyek</a>
+          <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Tombol Aksi Kanan (Theme Toggle & Mobile Hamburger) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="theme-toggle" aria-label="Ganti Tema Gelap atau Terang" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-all focus:outline-none">
+            <i id="theme-icon-sun" class="fa-solid fa-sun text-amber-400 hidden"></i>
+            <i id="theme-icon-moon" class="fa-solid fa-moon text-indigo-400"></i>
+          </button>
+
+          <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-md shadow-emerald-500/20 transition-all">
+            <span>Kolaborasi</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 focus:outline-none">
+            <i id="hamburger-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Beranda</a>
+      <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Tentang &amp; Keahlian</a>
+      <a href="#pendidikan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Riwayat Pendidikan (TK–SMK)</a>
+      <a href="#proyek" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Proyek Pilihan (2 Karya)</a>
+      <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Kontak</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================== -->
+    <section id="beranda" class="min-h-[calc(100vh-5rem)] flex items-center py-12 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Kolom Kiri: Perkenalan & CTA -->
+          <div class="lg:col-span-7 space-y-6 scroll-reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-mono font-medium">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span>Rekayasa Perangkat Lunak (RPL) • Siap PKL &amp; Proyek</span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400">Halo, saya</p>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Darrel <span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 bg-clip-text text-transparent">Alvaro</span>
+              </h1>
+              <!-- Efek Mengetik (Typing Effect) -->
+              <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-semibold text-slate-700 dark:text-slate-200 pt-1 min-h-[2.5rem]">
+                <span class="text-emerald-500">&gt; </span><span id="typing-text">Siswa RPL</span><span class="typing-cursor"></span>
+              </div>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Pelajar jurusan <strong class="text-slate-800 dark:text-slate-200">Rekayasa Perangkat Lunak (RPL)</strong> yang antusias membangun aplikasi web modern, arsitektur basis data efisien, serta antarmuka UI/UX yang responsif di berbagai ukuran perangkat.
+            </p>
+
+            <!-- Tombol CTA -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#proyek" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-semibold shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition-all">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Lihat Proyek</span>
+              </a>
+              <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold border border-slate-300 dark:border-slate-700 hover:-translate-y-0.5 transition-all">
+                <i class="fa-regular fa-paper-plane text-emerald-500"></i>
+                <span>Hubungi Saya</span>
+              </a>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/80 max-w-lg">
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">2</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Proyek Saya</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-emerald-500">9+</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tech Stack RPL</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-cyan-500">80%</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Fokus &amp; Solutif</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Terminal Kode Interaktif -->
+          <div class="lg:col-span-5 scroll-reveal">
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-400">darrel_alvaro@rpl:~/profile</span>
+                <button id="run-terminal-btn" title="Jalankan Simulasi" class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition-colors">
+                  <i class="fa-solid fa-play mr-1"></i>Run
+                </button>
+              </div>
+
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto">
+                <pre><span class="text-purple-400">const</span> <span class="text-cyan-400">developer</span> = {
+  <span class="text-slate-400">nama:</span> <span class="text-emerald-400">"Darrel Alvaro"</span>,
+  <span class="text-slate-400">jurusan:</span> <span class="text-emerald-400">"Rekayasa Perangkat Lunak"</span>,
+  <span class="text-slate-400">keahlian:</span> [
+    <span class="text-amber-300">"Front-End Web Developer"</span>,
+    <span class="text-amber-300">"UI/UX Designer"</span>
+  ],
+  <span class="text-slate-400">status:</span> <span class="text-emerald-400">"Open to Collaborate"</span>
+};
+
+<span class="text-slate-500">// Output Eksekusi Terminal:</span></pre>
+                <div id="terminal-output" class="mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 text-emerald-400 text-xs">
+                  &gt; Sistem siap. Klik tombol "Run" di kanan atas untuk mengeksekusi profil...
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TENTANG SAYA & KEAHLIAN (SKILLS)
+    ========================================================== -->
+    <section id="tentang" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-14 scroll-reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">01. Profil &amp; Kompetensi</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Tentang Saya &amp; Keahlian RPL</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Mengubah logika pemrograman menjadi solusi digital yang efisien, terstruktur, dan nyaman digunakan di berbagai perangkat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Kartu Deskripsi Diri -->
+          <div class="lg:col-span-5 space-y-6 scroll-reveal">
+            <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Darrel Alvaro — Pelajar RPL</h3>
+              <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-4">
+                Halo! Saya <strong class="text-slate-800 dark:text-slate-200">Darrel Alvaro</strong>. Di jurusan <span class="text-emerald-500 font-semibold">Rekayasa Perangkat Lunak (RPL)</span>, saya mendalami siklus pengembangan aplikasi secara menyeluruh—mulai dari analisis kebutuhan, perancangan UI/UX di Figma, pemodelan database MySQL, hingga pengembangan aplikasi web &amp; mobile.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                Saya terbiasa menggunakan Git untuk manajemen versi kode dan terus mengikuti praktik terbaik dalam penulisan kode yang bersih.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>Front-End Web</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>Database MySQL</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>RESTful API</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>UI/UX Design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar & Tech Stack -->
+          <div class="lg:col-span-7 space-y-6 scroll-reveal">
+            <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tech Stack &amp; Bahasa Pemrograman</h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-500">RPL Core Skills</span>
+              </div>
+
+              <div class="space-y-5">
+                <!-- HTML & CSS -->
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5, CSS3 &amp; Tailwind CSS</span>
+                    <span class="font-mono text-emerald-500">95%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 95%"></div>
+                  </div>
+                </div>
+
+                <!-- JavaScript -->
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-js text-amber-400"></i> JavaScript (ES6+) &amp; Interaktivitas</span>
+                    <span class="font-mono text-emerald-500">75%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+
+                <!-- PHP & Laravel -->
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-laravel text-rose-500"></i> PHP &amp; Laravel Framework</span>
+                    <span class="font-mono text-emerald-500">90%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+
+                <!-- MySQL -->
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-database text-sky-500"></i> MySQL &amp; Perancangan Basis Data</span>
+                    <span class="font-mono text-emerald-500">60%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 60%"></div>
+                  </div>
+                </div>
+
+                <!-- React & Git -->
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> React.js &amp; Git Version Control</span>
+                    <span class="font-mono text-emerald-500">76%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: 76%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Badge Tools Interaktif -->
+              <div class="mt-7 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Tools &amp; Teknologi Pendukung:</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-html5 mr-1.5 text-orange-500"></i>HTML5</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-css3-alt mr-1.5 text-blue-500"></i>CSS3</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-js mr-1.5 text-amber-400"></i>JavaScript</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-php mr-1.5 text-indigo-400"></i>PHP</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-laravel mr-1.5 text-rose-500"></i>Laravel</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-solid fa-database mr-1.5 text-sky-400"></i>MySQL</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-react mr-1.5 text-cyan-400"></i>React</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-git-alt mr-1.5 text-orange-600"></i>Git</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-colors cursor-default"><i class="fa-brands fa-figma mr-1.5 text-purple-400"></i>Figma</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. RIWAYAT PENDIDIKAN (TIMELINE INTERAKTIF TK SAMPAI SMK)
+    ========================================================== -->
+    <section id="pendidikan" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">02. Perjalanan Akademik</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Riwayat Pendidikan (TK – SMK)</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Jejak perjalanan pendidikan formal dari masa taman kanak-kanak hingga mendalami bidang coding di SMK Jurusan Rekayasa Perangkat Lunak (RPL).
+          </p>
+        </div>
+
+        <!-- Vertical Timeline Container -->
+        <div class="relative">
+          <!-- Garis Vertikal Timeline -->
+          <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-amber-400 via-cyan-500 to-emerald-500 md:-translate-x-1/2"></div>
+
+          <div class="space-y-10 sm:space-y-12">
+
+            <!-- 1. TK (Taman Kanak-Kanak) -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between scroll-reveal">
+              <div class="w-full md:w-[45%] pl-14 md:pl-0 md:text-right md:pr-8">
+                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400/70 shadow-sm transition-all group">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-500 mb-2">2014 – 2016</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">TK Mardi Yuana Ciluar</h3>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Taman Kanak-Kanak</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Mengasah kreativitas dasar, motorik halus, pengenalan huruf dan angka, serta belajar bekerja sama dan berkomunikasi dengan teman sebaya.
+                  </p>
+                </div>
+              </div>
+
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-slate-900 border-4 border-amber-400 flex items-center justify-center text-amber-400 shadow-md z-10">
+                <i class="fa-solid fa-shapes text-xs"></i>
+              </div>
+
+              <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <!-- 2. SD (Sekolah Dasar) -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between scroll-reveal">
+              <div class="hidden md:block md:w-[45%]"></div>
+
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-slate-900 border-4 border-cyan-400 flex items-center justify-center text-cyan-400 shadow-md z-10">
+                <i class="fa-solid fa-book-open text-xs"></i>
+              </div>
+
+              <div class="w-full md:w-[45%] pl-14 md:pl-8">
+                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/70 shadow-sm transition-all group">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-500 mb-2">2016 – 2022</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors">SD Mardi Waluya Bogor</h3>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Sekolah Dasar</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Membangun fondasi logika berhitung, literasi, kedisiplinan belajar, serta mulai mengenal pengoperasian komputer dasar.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. SMP (Sekolah Menengah Pertama) -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between scroll-reveal">
+              <div class="w-full md:w-[45%] pl-14 md:pl-0 md:text-right md:pr-8">
+                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/70 shadow-sm transition-all group">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-400 mb-2">2022 – 2025</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">SMP Mardi Waluya Bogor</h3>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Sekolah Menengah Pertama</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Aktif dalam klub Informatika &amp; TIK, mulai mempelajari algoritma dasar dan membuat halaman web statis pertama dengan HTML &amp; CSS.
+                  </p>
+                </div>
+              </div>
+
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-slate-900 border-4 border-indigo-400 flex items-center justify-center text-indigo-400 shadow-md z-10">
+                <i class="fa-solid fa-terminal text-xs"></i>
+              </div>
+
+              <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <!-- 4. SMK (Sekolah Menengah Kejuruan - Highlight RPL) -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between scroll-reveal">
+              <div class="hidden md:block md:w-[45%]"></div>
+
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-emerald-500 border-4 border-slate-900 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40 z-10">
+                <i class="fa-solid fa-code text-sm"></i>
+              </div>
+
+              <div class="w-full md:w-[45%] pl-14 md:pl-8">
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-white to-cyan-500/10 dark:from-emerald-950/40 dark:via-slate-900 dark:to-cyan-950/30 border-2 border-emerald-500/60 shadow-lg shadow-emerald-500/10 transition-all">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500 text-white">2025 – Sekarang</span>
+                    <span class="text-xs font-mono text-emerald-500 font-semibold">★ Jurusan Coding</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">SMK Bhakti Insani Bogor</h3>
+                  <p class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 mb-3">
+                    Kompetensi Keahlian: Rekayasa Perangkat Lunak (RPL)
+                  </p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                    Mendalami pemrograman berorientasi objek (OOP), pengembangan web, perancangan basis data relasional, pembuatan aplikasi mobile, dan UI/UX design.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Pemrograman Web</span>
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Basis Data</span>
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">PBO / OOP</span>
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Mobile &amp; UI/UX</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROYEK UNGGULAN (HANYA 2 PROYEK, DAPAT DIEDIT & KLIK LANGSUNG)
+    ========================================================== -->
+    <section id="proyek" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header & Kontrol Edit Proyek -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 scroll-reveal">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">03. Karya &amp; Portofolio</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Proyek Unggulan RPL</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl">
+              Klik pada kartu proyek atau tombol <strong>Buka Proyek</strong> untuk langsung menuju link proyek. Anda juga dapat mengedit isi &amp; URL proyek secara langsung!
+            </p>
+          </div>
+
+          <!-- Tombol Reset Jika Proyek Sudah Diedit -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="reset-projects-btn" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-500/15 text-slate-700 dark:text-slate-300 hover:text-rose-500 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset ke Default</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid 2 Kolom Seimbang untuk 2 Proyek -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+          <!-- Kartu proyek akan dirender otomatis oleh JavaScript dari PROJECTS_DATA -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. KONTAK & SOSIAL MEDIA INTERAKTIF
+    ========================================================== -->
+    <section id="kontak" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">04. Mari Terhubung</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Hubungi Darrel Alvaro</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Terbuka untuk kesempatan Praktik Kerja Lapangan (PKL / Magang), kolaborasi pembuatan website, atau diskusi pemrograman. Klik ikon sosial media di bawah untuk terhubung langsung!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+
+          <!-- Info Kontak & Ikon Sosial Media (Instagram, WhatsApp, Discord, TikTok) -->
+          <div class="lg:col-span-5 space-y-6 scroll-reveal">
+            <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Informasi &amp; Sosial Media</h3>
+
+              <div class="space-y-4">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Email Resmi</p>
+                    <a href="mailto:shaeyyz@gmail.com" class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-500 transition-colors">shaeyyz@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Domisili</p>
+                    <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">Jawa Barat, Indonesia</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Sekolah Saat Ini</p>
+                    <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">SMK Bhakti Insani Bogor — RPL</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Grid 4 Ikon Sosial Media yang Dapat Diklik Langsung -->
+              <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Klik Ikon untuk Terhubung Langsung:</p>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <!-- 1. Instagram -->
+                  <a href="https://instagram.com/cellstoreid_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram Darrel Alvaro" class="group relative flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-pink-500 hover:bg-gradient-to-r hover:from-pink-500/10 hover:to-purple-500/10 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-pink-500 transition-colors">Instagram</p>
+                      <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">@ereschia</p>
+                    </div>
+                  </a>
+
+                  <!-- 2. WhatsApp -->
+                  <a href="https://wa.me/6287842721004" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Darrel Alvaro" class="group relative flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:bg-emerald-500/10 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">WhatsApp</p>
+                      <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">Chat Langsung</p>
+                    </div>
+                  </a>
+
+                  <!-- 3. Discord (Klik untuk membuka Discord & salin username otomatis) -->
+                  <a href="https://discord.com/users/ereschia" target="_blank" rel="noopener noreferrer" id="discord-link-btn" aria-label="Discord Darrel Alvaro" class="group relative flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-500/10 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-[#5865F2] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">Discord</p>
+                      <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">ereschia</p>
+                    </div>
+                  </a>
+
+                  <!-- 4. TikTok -->
+                  <a href="https://tiktok.com/@ereschia" target="_blank" rel="noopener noreferrer" aria-label="TikTok Darrel Alvaro" class="group relative flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 hover:bg-cyan-500/10 hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-slate-950 text-white border border-slate-700 flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors">TikTok</p>
+                      <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">@ereschia</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Kirim Pesan Interaktif -->
+          <div class="lg:col-span-7 scroll-reveal">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+                  <input type="text" id="sender-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Alamat Email</label>
+                  <input type="email" id="sender-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subjek</label>
+                <input type="text" id="sender-subject" required placeholder="Misal: Tawaran PKL / Kolaborasi Website" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all" />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tuliskan detail pesan atau kebutuhan proyek Anda..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-semibold shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition-all">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Kirim Pesan Sekarang</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-mono font-bold text-emerald-500">&lt;/&gt;</span>
+        <span>&copy; <span id="current-year"></span> <strong class="text-slate-800 dark:text-slate-200">Darrel Alvaro</strong> — Rekayasa Perangkat Lunak.</span>
+      </div>
+      <p class="text-xs font-mono">Dibangun dengan HTML5, Tailwind CSS &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL EDITOR PROYEK LANGSUNG DI BROWSER
+  ========================================================== -->
+  <div id="edit-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-black/25 mb-1">Mode Editor Langsung</span>
+          <h3 class="text-xl font-extrabold" id="edit-modal-heading">Edit Proyek #1</h3>
+        </div>
+        <button id="close-edit-modal-btn" type="button" aria-label="Tutup Editor" class="w-9 h-9 rounded-xl bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="edit-project-form" class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="edit-project-index" />
+
+        <div>
+          <label for="edit-project-title" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Judul Proyek</label>
+          <input type="text" id="edit-project-title" required placeholder="Contoh: SmartPOS — Aplikasi Kasir" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-project-category" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Kategori / Label</label>
+            <input type="text" id="edit-project-category" required placeholder="Contoh: Web App • Full-Stack" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="edit-project-subtitle" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Sub-judul Banner</label>
+            <input type="text" id="edit-project-subtitle" required placeholder="Contoh: Laravel 11 + MySQL" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-project-url" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Link Tujuan Proyek (projectUrl)</label>
+          <input type="url" id="edit-project-url" required placeholder="https://github.com/darrelalvaro/nama-proyek" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label for="edit-project-desc" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Deskripsi Proyek</label>
+          <textarea id="edit-project-desc" rows="3" required placeholder="Jelaskan secara singkat fungsi dan keunggulan proyek Anda..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="edit-project-tags" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Teknologi / Tags (Pisahkan dengan koma)</label>
+          <input type="text" id="edit-project-tags" required placeholder="Laravel, MySQL, Tailwind CSS" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button type="button" id="cancel-edit-modal-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Batal
+          </button>
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-md shadow-emerald-500/20 transition-colors">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI (PENGGANTI ALERT)
+  ========================================================== -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white border border-emerald-500/50 shadow-2xl">
+      <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div>
+        <p class="text-sm font-bold" id="toast-title">Berhasil!</p>
+        <p class="text-xs text-slate-300" id="toast-message">Perubahan berhasil disimpan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIF & KONFIGURASI 2 PROYEK
+  ========================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI DATA 2 PROYEK UNGGULAN (MUDAH DIEDIT LANGSUNG DI SINI!)
+     * =========================================================================
+     * Panduan Pengisian:
+     * - title       : Judul proyek Anda
+     * - category    : Label kategori singkat di pojok kiri atas kartu
+     * - subtitle    : Teks stack/teknologi utama di dalam banner kartu
+     * - description : Penjelasan lengkap tentang proyek Anda
+     * - tags        : Daftar teknologi/tools dalam bentuk array (contoh: ['HTML', 'CSS'])
+     * - iconClass   : Kelas ikon Font Awesome (contoh: 'fa-solid fa-cash-register')
+     * - gradient    : Warna gradasi banner kartu (Tailwind CSS)
+     * - accentColor : Warna aksen tombol & hover ('emerald' atau 'cyan')
+     * - projectUrl  : URL / Link tujuan saat kartu proyek atau tombol "Buka Proyek" diklik
+     * =========================================================================
+     */
+    const PROJECTS_DATA = [
+      {
+        title: 'SmartPOS — Aplikasi Kasir & Inventori',
+        category: 'Web App • Full-Stack',
+        subtitle: 'Laravel 11 + MySQL + Tailwind CSS',
+        description: 'Sistem Point of Sale berbasis web untuk UMKM dengan fitur pemindaian barcode, manajemen stok otomatis, cetak struk thermal, dan laporan laba rugi harian.',
+        tags: ['Laravel', 'MySQL', 'Tailwind CSS', 'Chart.js'],
+        iconClass: 'fa-solid fa-cash-register',
+        gradient: 'from-emerald-600 via-teal-600 to-slate-900',
+        accentColor: 'emerald',
+        projectUrl: 'https://github.com/darrelalvaro/smartpos-laravel'
+      },
+      {
+        title: 'E-Perpus — Perpustakaan Digital Sekolah',
+        category: 'Web App • Sistem Informasi',
+        subtitle: 'PHP OOP + MySQL + QR Code',
+        description: 'Platform digitalisasi peminjaman dan pengembalian buku siswa dengan kalkulasi denda otomatis, katalog pencarian cepat, serta kartu anggota berbasis QR Code.',
+        tags: ['PHP OOP', 'MySQL', 'JavaScript', 'QR Code'],
+        iconClass: 'fa-solid fa-book-bookmark',
+        gradient: 'from-cyan-600 via-blue-700 to-slate-900',
+        accentColor: 'cyan',
+        projectUrl: 'https://github.com/darrelalvaro/e-perpus-php'
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Aktifkan mode animasi JS secara aman
+      document.documentElement.classList.add('js-ready');
+
+      // 1. Set Tahun Otomatis di Footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // =======================================================
+      // 2. DARK / LIGHT MODE TOGGLE
+      // =======================================================
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+
+      function updateThemeIcons() {
+        const isDark = htmlEl.classList.contains('dark');
+        if (isDark) {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('darrel-portfolio-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {
+        htmlEl.classList.add('dark');
+      }
+      updateThemeIcons();
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        try {
+          localStorage.setItem('darrel-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        updateThemeIcons();
+      });
+
+      // =======================================================
+      // 3. NAVBAR RESPONSIF (MOBILE MENU)
+      // =======================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          hamburgerIcon.classList.replace('fa-bars', 'fa-xmark');
+        } else {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
+        }
+      });
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
+        });
+      });
+
+      // =======================================================
+      // 4. ANIMASI SCROLL FADE-IN & FADE-OUT (INTERSECTION OBSERVER)
+      // =======================================================
+      let scrollObserver = null;
+      if ('IntersectionObserver' in window) {
+        scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => scrollObserver.observe(el));
+      } else {
+        document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
+      }
+
+      // =======================================================
+      // 5. EFEK MENGETIK (TYPING EFFECT) DI HERO SECTION
+      // =======================================================
+      const typingTarget = document.getElementById('typing-text');
+      const roles = [
+        'Siswa RPL',
+        'Full-Stack Web Developer',
+        'UI/UX Designer'
+      ];
+      let roleIndex = 0;
+      let charIndex = roles[0].length;
+      let isDeleting = true;
+
+      function typeLoop() {
+        const currentRole = roles[roleIndex];
+
+        if (isDeleting) {
+          typingTarget.textContent = currentRole.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingTarget.textContent = currentRole.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let typingSpeed = isDeleting ? 45 : 85;
+
+        if (!isDeleting && charIndex === currentRole.length) {
+          typingSpeed = 1800;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          typingSpeed = 350;
+        }
+
+        setTimeout(typeLoop, typingSpeed);
+      }
+      setTimeout(typeLoop, 1500);
+
+      // =======================================================
+      // 6. TERMINAL INTERAKTIF DI HERO SECTION
+      // =======================================================
+      const runTerminalBtn = document.getElementById('run-terminal-btn');
+      const terminalOutput = document.getElementById('terminal-output');
+      const logs = [
+        '> Mengompilasi profil Darrel Alvaro (Jurusan RPL)...',
+        '> Memuat stack: HTML, CSS, JS, PHP, Laravel, MySQL, React, Figma [OK]',
+        '> Status: Siap menerima tantangan & kolaborasi proyek!'
+      ];
+
+      runTerminalBtn.addEventListener('click', () => {
+        terminalOutput.innerHTML = '';
+        logs.forEach((line, idx) => {
+          setTimeout(() => {
+            const p = document.createElement('p');
+            p.className = 'mb-1';
+            p.textContent = line;
+            terminalOutput.appendChild(p);
+          }, idx * 450);
+        });
+      });
+
+      // =======================================================
+      // 7. AMBIENT CURSOR GLOW
+      // =======================================================
+      const cursorGlow = document.getElementById('cursor-glow');
+      if (cursorGlow) {
+        window.addEventListener('mousemove', (e) => {
+          cursorGlow.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(16, 185, 129, 0.07), transparent 80%)`;
+        });
+      }
+
+      // =======================================================
+      // 8. TOAST NOTIFIKASI HELPER
+      // =======================================================
+      const toastEl = document.getElementById('toast-notification');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+
+      function showToast(title, message) {
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 4000);
+      }
+
+      // =======================================================
+      // 9. MANAJEMEN 2 PROYEK (RENDER, KLIK LINK, & EDIT LANGSUNG)
+      // =======================================================
+      const STORAGE_KEY = 'darrel_rpl_two_projects_v1';
+      const projectsGrid = document.getElementById('projects-grid');
+      const resetProjectsBtn = document.getElementById('reset-projects-btn');
+
+      // Modal Editor Elements
+      const editModal = document.getElementById('edit-project-modal');
+      const editModalHeading = document.getElementById('edit-modal-heading');
+      const editProjectForm = document.getElementById('edit-project-form');
+      const editIndexInput = document.getElementById('edit-project-index');
+      const editTitleInput = document.getElementById('edit-project-title');
+      const editCategoryInput = document.getElementById('edit-project-category');
+      const editSubtitleInput = document.getElementById('edit-project-subtitle');
+      const editUrlInput = document.getElementById('edit-project-url');
+      const editDescInput = document.getElementById('edit-project-desc');
+      const editTagsInput = document.getElementById('edit-project-tags');
+      const closeEditModalBtn = document.getElementById('close-edit-modal-btn');
+      const cancelEditModalBtn = document.getElementById('cancel-edit-modal-btn');
+
+      function getCurrentProjects() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length === 2) {
+              resetProjectsBtn.classList.remove('hidden');
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        resetProjectsBtn.classList.add('hidden');
+        return JSON.parse(JSON.stringify(PROJECTS_DATA));
+      }
+
+      function saveProjects(projectsList) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projectsList));
+          resetProjectsBtn.classList.remove('hidden');
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function openEditModal(index) {
+        const projects = getCurrentProjects();
+        const item = projects[index];
+        if (!item) return;
+
+        editModalHeading.textContent = `Edit Proyek #${index + 1}`;
+        editIndexInput.value = index;
+        editTitleInput.value = item.title;
+        editCategoryInput.value = item.category;
+        editSubtitleInput.value = item.subtitle;
+        editUrlInput.value = item.projectUrl;
+        editDescInput.value = item.description;
+        editTagsInput.value = item.tags.join(', ');
+
+        editModal.classList.remove('hidden');
+        editModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+        editModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderProjects() {
+        const projects = getCurrentProjects();
+        projectsGrid.innerHTML = '';
+
+        projects.forEach((proj, index) => {
+          const isCyan = proj.accentColor === 'cyan';
+          const borderHoverClass = isCyan ? 'hover:border-cyan-500/70' : 'hover:border-emerald-500/70';
+          const titleHoverClass = isCyan ? 'group-hover:text-cyan-400' : 'group-hover:text-emerald-500';
+          const btnBgClass = isCyan
+            ? 'bg-cyan-500 hover:bg-cyan-600 shadow-cyan-500/20'
+            : 'bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20';
+
+          const tagsHtml = proj.tags
+            .map(tag => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">${escapeHtml(tag)}</span>`)
+            .join('');
+
+          const card = document.createElement('article');
+          card.className = `project-card scroll-reveal is-visible group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${borderHoverClass} overflow-hidden flex flex-col justify-between shadow-sm`;
+          card.setAttribute('role', 'link');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `Buka proyek ${proj.title}`);
+
+          card.innerHTML = `
+            <div>
+              <!-- Banner Thumbnail -->
+              <div class="h-52 bg-gradient-to-br ${escapeHtml(proj.gradient)} p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex justify-between items-center z-10 gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono bg-black/35 text-white backdrop-blur-sm">
+                    ${escapeHtml(proj.category)}
+                  </span>
+
+                  <!-- Tombol Edit Proyek Langsung -->
+                  <button type="button" data-edit-index="${index}" title="Edit Isi & Link Proyek Ini" class="edit-project-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/60 text-white text-xs font-mono backdrop-blur-sm border border-white/15 transition-all">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Edit</span>
+                  </button>
+                </div>
+
+                <div class="z-10">
+                  <i class="${escapeHtml(proj.iconClass)} text-4xl text-white/95 mb-2.5"></i>
+                  <p class="text-xs font-mono text-white/85">${escapeHtml(proj.subtitle)}</p>
+                </div>
+
+                <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+              </div>
+
+              <!-- Konten Deskripsi -->
+              <div class="p-6 sm:p-7">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white ${titleHoverClass} transition-colors">
+                  ${escapeHtml(proj.title)}
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                  ${escapeHtml(proj.description)}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-5">
+                  ${tagsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Kartu & Tombol Link Langsung -->
+            <div class="px-6 sm:px-7 pb-6 pt-4 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/80">
+              <span class="text-xs font-mono text-slate-400 truncate max-w-[55%]" title="${escapeHtml(proj.projectUrl)}">
+                <i class="fa-solid fa-link mr-1 text-emerald-500"></i>${escapeHtml(proj.projectUrl.replace(/^https?:\/\//, ''))}
+              </span>
+
+              <a href="${escapeHtml(proj.projectUrl)}" target="_blank" rel="noopener noreferrer" class="open-project-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl ${btnBgClass} text-white text-xs sm:text-sm font-semibold shadow-md transition-all shrink-0">
+                <span>Buka Proyek</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          `;
+
+          // Klik di mana saja pada kartu akan mengarahkan ke projectUrl (kecuali klik tombol Edit)
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.edit-project-trigger') || e.target.closest('.open-project-link')) {
+              return;
+            }
+            window.open(proj.projectUrl, '_blank', 'noopener,noreferrer');
+          });
+
+          // Dukungan navigasi keyboard Enter pada kartu
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.target.closest('.edit-project-trigger')) {
+              window.open(proj.projectUrl, '_blank', 'noopener,noreferrer');
+            }
+          });
+
+          // Efek 3D Tilt halus saat hover di desktop
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -2.5;
+            const rotateY = ((x - centerX) / centerX) * 2.5;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+
+          // Event tombol Edit pada kartu
+          const editBtn = card.querySelector('.edit-project-trigger');
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openEditModal(index);
+          });
+
+          projectsGrid.appendChild(card);
+
+          if (scrollObserver) {
+            scrollObserver.observe(card);
+          }
+        });
+      }
+
+      // Render awal 2 proyek
+      renderProjects();
+
+      // Simpan hasil edit dari form modal
+      editProjectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idx = parseInt(editIndexInput.value, 10);
+        const projects = getCurrentProjects();
+        if (!projects[idx]) return;
+
+        const parsedTags = editTagsInput.value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
+
+        projects[idx] = {
+          ...projects[idx],
+          title: editTitleInput.value.trim(),
+          category: editCategoryInput.value.trim(),
+          subtitle: editSubtitleInput.value.trim(),
+          projectUrl: editUrlInput.value.trim(),
+          description: editDescInput.value.trim(),
+          tags: parsedTags.length > 0 ? parsedTags : ['RPL']
+        };
+
+        saveProjects(projects);
+        renderProjects();
+        closeEditModal();
+        showToast('Proyek Diperbarui!', `Proyek #${idx + 1} berhasil disimpan dan link aktif.`);
+      });
+
+      // Reset proyek kembali ke bawaan PROJECTS_DATA
+      resetProjectsBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderProjects();
+        showToast('Direset ke Default', 'Data 2 proyek dikembalikan ke pengaturan awal.');
+      });
+
+      closeEditModalBtn.addEventListener('click', closeEditModal);
+      cancelEditModalBtn.addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !editModal.classList.contains('hidden')) {
+          closeEditModal();
+        }
+      });
+
+      // =======================================================
+      // 10. DISCORD COPY & FORM KONTAK
+      // =======================================================
+      const discordBtn = document.getElementById('discord-link-btn');
+      if (discordBtn) {
+        discordBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = 'darrelalvaro';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Username Discord Disalin!', 'ID "darrelalvaro" berhasil disalin & membuka Discord.');
+          } catch (err) {}
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const senderName = document.getElementById('sender-name').value.trim();
+        showToast(
+          `Halo ${senderName || 'Pengunjung'}!`,
+          'Pesan Anda berhasil dikirim ke Darrel Alvaro.'
+        );
+        contactForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
